@@ -1,0 +1,519 @@
+@font-face {
+    font-family: "anton";
+    src: url(/fonts/Anton-Regular.woff2);
+}
+
+@font-face {
+    font-family: "space-mono";
+    src: url(/fonts/SpaceMono-Regular.woff2);
+}
+
+@font-face {
+    font-family: "mansalva";
+    src: url(/fonts/Mansalva-Regular.woff2);
+}
+
+* {
+    transition: 0.2s linear;
+}
+
+:root {
+    --bg-main: rgb(54, 52, 52);
+    --bg-secondary: rgb(100, 100, 100);
+
+    --text-main: rgb(215, 215, 215);
+    --text-secondary: rgb(37, 37, 37);
+
+    --bg-hover: rgb(89, 89, 89);
+
+    --button-bg: rgb(215, 215, 215);
+    --button-text: rgb(37, 37, 37);
+
+    --shadow-dark: rgb(37, 37, 37);
+    --shadow-light: rgb(150, 150, 150);
+
+    --border-color: rgb(150, 150, 150);
+
+    --completed-color: rgb(176, 176, 176);
+}
+
+.light-theme {
+    --bg-main: rgb(230, 230, 230);
+    --bg-secondary: rgb(255, 255, 255);
+
+    --text-main: rgb(40, 40, 40);
+    --text-secondary: rgb(90, 90, 90);
+
+    --bg-hover: rgb(210, 210, 210);
+
+    --button-bg: rgb(50, 50, 50);
+    --button-text: rgb(240, 240, 240);
+
+    --shadow-dark: rgb(120, 120, 120);
+    --shadow-light: rgb(255, 255, 255);
+
+    --border-color: rgb(120, 120, 120);
+
+    --completed-color: rgb(130, 130, 130);
+}
+
+h1, h2, h3 {
+    font-family: "mansalva";
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    text-shadow: 0 10px 10px var(--shadow-dark);
+}
+
+h1 {
+    font-size: 50px;
+}
+
+h2 {
+    font-size: 60px;
+}
+
+h3 {
+    font-size: 20px;
+}
+
+section {
+    width: 90%;
+    justify-self: center;
+}
+
+input {
+    height: 40px;
+    background-color: transparent;
+    border: none;
+    border-bottom: 2px solid var(--border-color);
+    text-align: center;
+    color: var(--text-main);
+}
+
+.wrapper {
+    border-radius: 10px;
+    justify-self: center;
+    margin-top: 50px;
+    background-color: var(--bg-secondary);
+}
+
+.wrapper:hover {
+    background-color: var(--bg-hover);
+    transform: scale(1.02);
+    box-shadow: 0 10px 10px var(--shadow-dark);
+}
+
+.hidden {
+    visibility: hidden;
+}
+
+body {
+    background-color: var(--bg-main);
+    font-family: "anton";
+    color: var(--text-main);
+    text-shadow: 0 0 10px var(--shadow-dark);
+    cursor: default;
+}
+
+header {
+    background: var(--bg-main);
+    border-bottom: 2px solid black;
+    font-family: "mansalva";
+    height: 160px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    color: var(--text-secondary);
+    text-shadow: 0 0 10px var(--shadow-light);
+}
+
+header div {
+    width: 33%;
+    justify-items: center;
+}
+
+.header-time {
+    font-size: 35px;
+    letter-spacing: 5px;
+}
+
+.weather p {
+    font-size: 35px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.clouds {
+    background: url(/imgs/bg.jpg) top/cover;
+}
+
+.clear {
+    background: url(/imgs/bg.jpg) center/cover;
+}
+
+.rain {
+    background: url(/imgs/bg.jpg) bottom/cover;
+}
+
+.dark-light-theme {
+    position: absolute;
+    right: 30px;
+    width: 90px;
+    height: 30px;
+    background-color: var(--bg-secondary);
+    box-shadow: 0 5px 5px var(--shadow-light);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+}
+
+.dark-light-theme:hover {
+    transform: scale(1.1);
+}
+
+.dark-light-theme-switch {
+    width: 40px;
+    height: 20px;
+    border-radius: 50px;
+    position: absolute;
+    transition: transform 0.3s ease;
+}
+
+.dark-theme {
+    transform: translateX(25%);
+    background-color: var(--text-secondary);
+}
+
+.switch-active {
+    transform: translateX(100%);
+    background-color: var(--text-main);
+}
+
+#todoAndTimer {
+    display: flex;
+    gap: 20px;
+}
+
+#todo {
+    justify-items: center;
+    width: 75%;
+}
+
+.todo-form {
+    text-align: center;
+}
+
+.todo-input {
+    width: 400px;
+}
+
+.btn {
+    width: 200px;
+    height: 40px;
+    border-radius: 20px;
+    border: none;
+    letter-spacing: 1px;
+    background-color: var(--button-bg);
+    color: var(--button-text);
+    box-shadow: 0 5px 0 var(--shadow-dark);
+}
+
+.btn:hover {
+    transform: scale(1.1);
+    background-color: var(--text-secondary);
+    color: var(--text-main);
+    letter-spacing: 5px;
+    font-size: 20px;
+    box-shadow: none;
+}
+
+#categories {
+    margin-top: 10px;
+    display: flex;
+    gap: 20px;
+}
+
+#categories button {
+    width: 150px;
+    height: 30px;
+}
+
+#categories button:hover {
+    font-size: 15px;
+}
+
+.work, .sport, .education, .rest {
+    width: 120px;
+}
+
+.work {
+    color: blue;
+}
+
+.sport {
+    color: red;
+}
+
+.education {
+    color: yellow;
+}
+
+.rest {
+    color: rgb(49, 193, 49);
+}
+
+.todo-search {
+    margin-top: 10px;
+    text-align: center;
+}
+
+#todoSearch {
+    width: 500px;
+}
+
+#filters {
+    margin: 10px 0 50px 0;
+    display: flex;
+    gap: 20px;
+}
+
+#filters button {
+    width: 170px;
+    height: 40px;
+}
+
+#filters button:hover {
+    font-size: 15px;
+    letter-spacing: 3px;
+}
+
+.active-btn {
+    background-color: var(--text-secondary);
+    color: var(--text-main);
+}
+
+.todo-list {
+    width: 80%;
+    height: 400px;
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    row-gap: 10px;
+    overflow-y: auto;
+}
+
+.todo-item {
+    width: 900px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.todo-item span {
+    font-size: 20px;
+    letter-spacing: 2px;
+}
+
+.todo-toggle-btn {
+    background-color: transparent;
+    border: 2px solid var(--border-color);
+    width: 30px;
+    height: 30px;
+}
+
+.todo-delete-btn {
+    width: 100px;
+    height: 30px;
+}
+
+.todo-delete-btn:hover {
+    font-size: 15px;
+}
+
+.todo-item-btns {
+    display: flex;
+    gap: 50px
+}
+
+.completed {
+    color: var(--completed-color);
+}
+
+.completed span {
+    text-decoration: line-through;
+}
+
+.completed .todo-toggle-btn {
+    background-color: var(--text-main);
+}
+
+#timer {
+    justify-items: center;
+    width: 25%;
+}
+
+.timer {
+    height: 400px;
+    align-content: center;
+    text-align: center;
+}
+
+.timer-circle {
+    position: relative;
+
+    width: 250px;
+    height: 250px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+        transition: 1s linear;
+
+}
+
+.timer-circle svg {
+    position: absolute;
+
+    transform: rotate(-90deg);
+}
+
+.timer-progress {
+    fill: none;
+
+    stroke: var(--text-secondary);
+    stroke-width: 10;
+    stroke-dasharray: 691;
+    stroke-dashoffset: 0;
+}
+
+.timer-display {
+    margin: 100px 0;
+    font-size: 40px;
+    color: var(--text-secondary);
+}
+
+.timer-activity {
+    margin-top: 20px;
+    justify-self: center;
+    display: flex;
+    width: 225px;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 30px;
+    color: var(--text-secondary);
+}
+
+.timer-arrow {
+    background-color: transparent;
+    border: none;
+    color: var(--text-main);
+}
+
+.timer-arrow:hover {
+    color: var(--text-secondary);
+    transform: scale(1.2);
+}
+
+.timer-activity-display {
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.timer-input {
+    width: 50px;
+}
+
+.timer-btns {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+#easyGames {
+    display: flex;
+    gap: 20px;
+    height: 600px;
+}
+
+.guess-number {
+    width: 50%;
+    justify-items: center;
+}
+
+.guess-number-game {
+    display: flex;
+    align-items: center;
+    height: 450px;
+    gap: 100px;
+}
+
+.guess-number-game div {
+    text-align: center;
+}
+
+.guess-number-message {
+    font-size: 25px;
+    text-shadow: 0 10px 10px var(--shadow-dark);
+}
+
+.guess-number-input {
+    width: 75px;
+}
+
+#guessNumberBtns {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.guess-cards {
+    width: 50%;
+    justify-items: center;
+}
+
+.guess-cards-game {
+    display: flex;
+    align-items: center;
+    height: 450px;
+    gap: 100px;
+}
+
+#guessCardsMessage {
+    font-size: 30px;
+    text-align: center;
+}
+
+.guess-cards-display {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.guess-cards-card {
+    width: 120px;
+    height: 60px;
+    background-color: var(--bg-main);
+    border-radius: 10px;
+    text-align: center;
+    transform-style: preserve-3d;
+}
+
+.guess-cards-card:hover {
+    transform: scale(1.1) rotateY(180deg);
+}
+
+.guess-cards-card-back {
+    transform: rotateY(180deg);
+    visibility: hidden;
+}
+
+.guess-cards-card-flip {
+    transform: rotateY(180deg);
+}
+
+#guessCardsBtn {
+    margin-top: 50px;
+}
